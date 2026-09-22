@@ -61,11 +61,24 @@ a:hover { text-decoration: underline; }
 
 .brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   color: var(--white);
 }
 
 .brand:hover { text-decoration: none; }
+
+.brand-logo {
+  height: 46px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
 
 .brand .brand-name {
   font-size: 1.4rem;
@@ -518,8 +531,11 @@ section.alt { background: var(--light-bg); }
   }
   .product-block.reverse .product-photo { order: 0; }
 
-  .header-inner { position: relative; }
+  .header-inner { position: relative; flex-wrap: nowrap; }
   .nav-toggle { display: flex; }
+  .brand-logo { height: 38px; }
+  .brand .brand-name { font-size: 1.15rem; }
+  .brand .brand-tagline { font-size: 0.65rem; }
 
   .main-nav {
     position: absolute;
