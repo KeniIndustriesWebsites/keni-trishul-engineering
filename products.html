@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Products | Trishul Engineering Co</title>
 <meta name="description" content="Explore Trishul Engineering Co's product range: shafts, bushes, pins, rollers, spindles, hydraulic/pneumatic cylinder parts, automotive engine components, machine blocks, gears, dies & mould components, pump bodies and aluminium precision parts.">
+<link rel="icon" type="image/png" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="256x256" href="images/favicon-256.png">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -12,10 +14,18 @@
 <header class="site-header">
   <div class="header-inner">
     <a href="index.html" class="brand">
-      <span class="brand-name">Trishul Engineering Co</span>
-      <span class="brand-tagline">Precision Machined Components</span>
+      <img src="images/logo-icon.png" alt="Trishul Engineering Co logo" class="brand-logo">
+      <span class="brand-text">
+        <span class="brand-name">Trishul Engineering Co</span>
+        <span class="brand-tagline">Precision Machined Components</span>
+      </span>
     </a>
-    <nav class="main-nav">
+    <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primaryNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="main-nav" id="primaryNav">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="products.html" class="active">Products</a></li>
@@ -54,15 +64,15 @@
 
     <div class="product-block reverse">
       <div class="product-photo">
-        <img src="images/bushes.jpg" alt="Precision machined split bushing / journal bearing">
-        <p class="photo-credit">Photo: Wikimedia Commons</p>
+        <img src="images/bushes.jpg" alt="Precision machined bronze bushes, steel pins and sealing rings">
       </div>
       <div class="product-info">
-        <h2>Bushes &amp; Pins</h2>
-        <p>Bushes and dowel pins manufactured for locating, bearing and load-bearing applications across machines and assemblies.</p>
+        <h2>Bushes, Pins &amp; Seals</h2>
+        <p>Bronze and steel bushes, precision ground pins and sealing rings manufactured for locating, bearing and load-bearing applications across machines and assemblies.</p>
         <ul>
           <li>Bronze &amp; steel bushes</li>
           <li>Dowel &amp; locating pins</li>
+          <li>Sealing rings</li>
         </ul>
       </div>
     </div>
@@ -116,8 +126,7 @@
 
     <div class="product-block">
       <div class="product-photo">
-        <img src="images/gears.jpg" alt="Machined steel gear components">
-        <p class="photo-credit">Photo: Wikimedia Commons</p>
+        <img src="images/gears.jpg" alt="Precision machined steel spur, ring and helical gear components">
       </div>
       <div class="product-info">
         <h2>Gear Components</h2>
@@ -217,5 +226,6 @@
   </div>
 </footer>
 
+<script src="js/nav.js" defer></script>
 </body>
 </html>

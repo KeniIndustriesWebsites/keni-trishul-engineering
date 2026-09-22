@@ -61,11 +61,24 @@ a:hover { text-decoration: underline; }
 
 .brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
   color: var(--white);
 }
 
 .brand:hover { text-decoration: none; }
+
+.brand-logo {
+  height: 46px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
 
 .brand .brand-name {
   font-size: 1.4rem;
@@ -102,6 +115,39 @@ a:hover { text-decoration: underline; }
 .main-nav a.active {
   background: var(--accent);
   text-decoration: none;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 32px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--white);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(10px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-10px) rotate(-45deg);
 }
 
 /* Hero */
@@ -484,8 +530,39 @@ section.alt { background: var(--light-bg); }
     grid-template-columns: 1fr;
   }
   .product-block.reverse .product-photo { order: 0; }
-  .main-nav ul { justify-content: center; }
-  .header-inner { justify-content: center; text-align: center; }
+
+  .header-inner { position: relative; flex-wrap: nowrap; }
+  .nav-toggle { display: flex; }
+  .brand-logo { height: 38px; }
+  .brand .brand-name { font-size: 1.15rem; }
+  .brand .brand-tagline { font-size: 0.65rem; }
+
+  .main-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-bottom: 3px solid var(--accent);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease;
+  }
+
+  .main-nav.open { max-height: 320px; }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 18px;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: 12px 10px;
+    border-radius: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
 }
 
 @media (max-width: 560px) {
